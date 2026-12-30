@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#32163f">
+<title>Countdown 2027 | Our Memories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff91b5;--pale:#ffe3ed;--gold:#ffd477;--ink:#4b2447;--glass:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;padding:26px 15px 55px;overflow-x:hidden;color:#fff7fb;text-align:center;font-family:'Mali','Noto Sans Thai',sans-serif;background:radial-gradient(ellipse at 50% 0%,#71366c 0%,#48234f 43%,#21102f 100%)}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:960px;margin:auto}
+.pill{display:inline-block;padding:7px 16px;margin-bottom:13px;border:1px solid #ffc2d477;border-radius:30px;background:#ff91b52b;color:#ffe0eb;font-size:.9rem}
+h1{font-size:clamp(2rem,6vw,3.35rem);line-height:1.3;text-shadow:0 5px 22px #ff91b555}
+.subtitle{margin:8px 0 25px;color:#ffe2ec;font-size:clamp(.95rem,3vw,1.2rem)}
+.highlight{color:var(--gold);border-bottom:2px dashed #ffd47799}
+.panel{margin:22px 0;padding:25px 18px;border:1px solid #ffffff35;border-radius:25px;background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 16px 38px #0003}
+.status{margin-bottom:17px;color:var(--pale)}
+.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:680px;margin:0 auto 20px}
+.unit{padding:17px 7px;border:2px solid #ff91b577;border-radius:18px;background:#fff5f8;color:var(--ink);box-shadow:0 8px 20px #0002}
+.num{font-size:clamp(1.7rem,5vw,2.8rem);font-weight:700;line-height:1.15;color:#d64c80;font-variant-numeric:tabular-nums}
+.label{margin-top:5px;font-size:.9rem;font-weight:600;color:#80536f}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+button{font:600 .95rem 'Mali',sans-serif;padding:10px 19px;border:0;border-radius:30px;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.96)}
+.gold{background:linear-gradient(135deg,#ffe08a,#ffad54);color:#4b2447;box-shadow:0 6px 16px #ffbd4c44}
+.pink{background:linear-gradient(135deg,#ff9cbd,#e85f91);color:white;box-shadow:0 6px 16px #ff69b444}
+.ghost{background:#ffffff20;color:white;border:1px solid #ffffff55}
+h2{font-size:1.5rem;color:#ffe3ed;margin-bottom:5px}
+.desc{font-size:.93rem;color:#f5d9e8;margin-bottom:20px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;padding:5px}
+.photo{position:relative;padding:11px 11px 16px;border-radius:13px;background:#fff9fb;color:var(--ink);box-shadow:0 12px 25px #0004}
+.photo:nth-child(odd){transform:rotate(-1deg)}.photo:nth-child(even){transform:rotate(1deg)}
+.tape{position:absolute;top:-9px;left:calc(50% - 34px);width:68px;height:20px;background:#ffc2d4bb;transform:rotate(-2deg);z-index:2}
+.frame{aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#f1e1eb;margin-bottom:10px}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.caption{font-weight:700}.date{font-size:.82rem;color:#a16e8e;min-height:1.2em}
+.letter{max-width:680px;margin:auto;padding:23px 20px;border:2px dashed #ff91b5a6;border-radius:20px;background:#fff5f8;color:var(--ink);line-height:1.85}
+.letter h3{font-size:1.3rem;color:#d64c80;margin-bottom:8px}
+.heart-wrap{margin-top:17px}
+#heartCount{color:#ffe08a}
+.heart{position:fixed;z-index:5;pointer-events:none;font-size:25px;animation:rise 2s ease-out forwards}
+@keyframes rise{to{transform:translateY(-190px) scale(1.4);opacity:0}}
+footer{margin-top:24px;color:#f3cfe0;font-size:.85rem}
+@media(max-width:520px){.timer{gap:7px}.unit{padding:12px 3px}.label{font-size:.78rem}.panel{padding:21px 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+  <div class="pill">✨ ค่ำคืนพิเศษสำหรับเราสองคน 💕</div>
+  <h1>เคาท์ดาวน์ปีใหม่ 2027 💗</h1>
+  <p class="subtitle">นับถอยหลังสู่ปีใหม่ไปพร้อมกับ <span class="highlight" id="partner">เธอ</span> คนพิเศษ</p>
+
+  <section class="panel">
+    <div class="status" id="status">● เหลือเวลาอีก...</div>
+    <div class="timer">
+      <div class="unit"><div class="num" id="days">00</div><div class="label">วัน</div></div>
+      <div class="unit"><div class="num" id="hours">00</div><div class="label">ชั่วโมง</div></div>
+      <div class="unit"><div class="num" id="minutes">00</div><div class="label">นาที</div></div>
+      <div class="unit"><div class="num" id="seconds">00</div><div class="label">วินาที</div></div>
+    </div>
+    <div class="buttons">
+      <button class="gold" id="simulate">🎉 จำลองช่วงเวลาปีใหม่</button>
+      <button class="ghost" id="fireworks">✨ จุดพลุฉลอง</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>📸 อัลบั้มความทรงจำของเรา</h2>
+    <p class="desc">ทุกสถานที่ที่มีเธอ คือความทรงจำที่ดี</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="panel">
+    <div class="letter">
+      <h3>ถึงเธอคนพิเศษ 💌</h3>
+      <p>ขอบคุณที่เป็นส่วนหนึ่งของปีที่ผ่านมา ขอให้ปี 2027 เป็นอีกปีที่เราได้หัวเราะ กินของอร่อย และสร้างความทรงจำดี ๆ ด้วยกัน ขอให้มีวันที่ดีและรอยยิ้มเยอะ ๆ นะ 💕</p>
+      <div class="heart-wrap"><button class="pink" id="sendHeart">ส่งหัวใจ 💖 (<span id="heartCount">0</span>)</button></div>
+    </div>
+  </section>
+  <footer>เก็บช่วงเวลาดี ๆ ของเราไว้ในทุกปี ✨</footer>
+</main>
+<script>
+// ปรับชื่อและรูปภาพได้ในส่วนนี้
+const CONFIG = {
+  partnerName: "เธอ",
+  targetDate: "2027-01-01T00:00:00+07:00",
+  photos: [
+    {url:"https://drive.google.com/thumbnail?id=1ow6j7QApoYhvutwhxh8G3snZnv9uH9kg&sz=w1000",caption:"พิดโลกครั้งแรก",date:"1 มิถุนายน 2569"},
+    {url:"https://drive.google.com/thumbnail?id=1pm3cqreeBvl9rPYLdY94uXRlo-t0K2t_&sz=w1000",caption:"พิดโลกมักไกล",date:""},
+    {url:"https://drive.google.com/thumbnail?id=1ETv2LcauYNKlqauS--S2Q_rFFGQtHGjt&sz=w1000",caption:"นครหวันพบกันครั้งที่ 2",date:""},
+    {url:"https://drive.google.com/thumbnail?id=1LBwB1YQ4_-1sdRMjmXLRGPixD30ftnZA&sz=w1000",caption:"ยุดยาพลิกชีวิต",date:""},
+    {url:"https://drive.google.com/thumbnail?id=128kHqTDxeGIBHOMND5NIsFBY_IMI1JfX&sz=w1000",caption:"กรุงเต้บ",date:""},
+    {url:"https://drive.google.com/thumbnail?id=1LU8K4jhDJq3f7wrGdv2d3MEr-v79R7i_&sz=w1000",caption:"เลิฟยูคนเดว",date:""}
+  ]
+};
+document.getElementById("partner").textContent=CONFIG.partnerName;
+const gallery=document.getElementById("gallery");
+CONFIG.photos.forEach(p=>{
+  const card=document.createElement("article");card.className="photo";
+  const tape=document.createElement("div");tape.className="tape";
+  const frame=document.createElement("div");frame.className="frame";
+  const img=document.createElement("img");img.src=p.url;img.alt=p.caption;img.loading="lazy";
+  img.onerror=()=>{frame.textContent="รูปภาพโหลดไม่สำเร็จ";frame.style.display="grid";frame.style.placeItems="center";frame.style.color="#80536f"};
+  frame.appendChild(img);
+  const cap=document.createElement("div");cap.className="caption";cap.textContent=p.caption;
+  const date=document.createElement("div");date.className="date";date.textContent=p.date;
+  card.append(tape,frame,cap,date);gallery.appendChild(card);
+});
+const target=new Date(CONFIG.targetDate).getTime();
+let simulated=false;
+const pad=n=>String(n).padStart(2,"0");
+function update(){
+  let diff=simulated?0:target-Date.now();
+  if(diff<=0){
+    ["days","hours","minutes","seconds"].forEach(id=>document.getElementById(id).textContent="00");
+    document.getElementById("status").textContent="🎉 สุขสันต์วันปีใหม่ 2027! ขอให้เป็นปีที่ดีนะ 💕";return;
+  }
+  const d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;
+  document.getElementById("days").textContent=pad(d);
+  document.getElementById("hours").textContent=pad(h);
+  document.getElementById("minutes").textContent=pad(m);
+  document.getElementById("seconds").textContent=pad(s);
+}
+update();setInterval(update,1000);
+
+// ดาวระยิบระยับและพลุ
+const canvas=document.getElementById("sky"),ctx=canvas.getContext("2d");
+let w=0,h=0;const stars=[],particles=[];
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight}
+addEventListener("resize",resize);resize();
+for(let i=0;i<75;i++)stars.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.4,a:Math.random(),d:Math.random()*.012+.004});
+function burst(x,y){
+  const colors=["#ff91b5","#ffd477","#ffe3ed","#a0e7e5","#ffffff"];
+  for(let i=0;i<42;i++){const angle=2*Math.PI*i/42,speed=Math.random()*3+1.3;particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,a:1,c:colors[Math.floor(Math.random()*colors.length)],r:Math.random()*2+1})}
+}
+function animate(){
+  ctx.clearRect(0,0,w,h);
+  stars.forEach(s=>{s.a+=s.d;if(s.a>1||s.a<.2)s.d*=-1;ctx.fillStyle=`rgba(255,255,255,${s.a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});
+  for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.a-=.016;if(p.a<=0){particles.splice(i,1);continue}ctx.globalAlpha=p.a;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}
+  ctx.globalAlpha=1;requestAnimationFrame(animate);
+}
+animate();
+function celebration(){for(let i=0;i<4;i++)setTimeout(()=>burst(Math.random()*w*.8+w*.1,Math.random()*h*.42+45),i*230)}
+document.getElementById("fireworks").addEventListener("click",celebration);
+document.getElementById("simulate").addEventListener("click",()=>{
+  simulated=!simulated;
+  document.getElementById("simulate").textContent=simulated?"⏪ กลับไปนับถอยหลังจริง":"🎉 จำลองช่วงเวลาปีใหม่";
+  if(simulated)celebration();else document.getElementById("status").textContent="● เหลือเวลาอีก...";
+  update();
+});
+let hearts=0;
+document.getElementById("sendHeart").addEventListener("click",e=>{
+  document.getElementById("heartCount").textContent=++hearts;
+  const emojis=["💖","💕","💗","💓","✨","🥰"];
+  for(let i=0;i<6;i++){const el=document.createElement("span");el.className="heart";el.textContent=emojis[Math.floor(Math.random()*emojis.length)];el.style.left=Math.max(12,Math.min(innerWidth-35,e.clientX+(Math.random()*100-50)))+"px";el.style.top=(e.clientY-10)+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),2050)}
+});
+</script>
+</body>
+</html>
